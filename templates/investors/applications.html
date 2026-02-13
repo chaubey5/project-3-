@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="padding:40px;">
+    <h2>Investment Applications</h2>
+    <hr>
+    {% for app in applications %}
+        <div style="background:#f9f9f9; padding:20px; margin-bottom:15px; border-radius:8px; border: 1px solid #eee;">
+            <h3>{{ app.startup.name }}</h3>
+            <p><strong>Amount:</strong> ₹{{ app.amount_requested }}</p>
+            <p><strong>Status:</strong> <span style="color: orange;">{{ app.status }}</span></p>
+            <p><strong>Message:</strong> {{ app.message }}</p>
+            
+            <div style="margin-top:10px;">
+                <a href="{% url 'update_application_status' app.id 'ACCEPTED' %}" style="color:green; font-weight:bold; margin-right:15px;">Accept</a>
+                <a href="{% url 'update_application_status' app.id 'REJECTED' %}" style="color:red; font-weight:bold;">Reject</a>
+            </div>
+        </div>
+    {% empty %}
+        <p>Abhi tak koi applications nahi hain.</p>
+    {% endfor %}
+</div>
+{% endblock %}

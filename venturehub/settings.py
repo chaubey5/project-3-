@@ -126,3 +126,10 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.1/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+
+
+# settings.py
+LOGIN_URL = '/login/'  # Agar tumne login ka URL /login/ rakha hai
+# Ya fir agar tumhare investors app ke andar hai:
+# LOGIN_URL = 'investor_login'

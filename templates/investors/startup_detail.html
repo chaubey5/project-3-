@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="padding:40px;">
+    <a href="{% url 'view_startups' %}">← Back to List</a>
+    <hr>
+    <h1>{{ startup.name }}</h1>
+    <p><strong>Founder:</strong> {{ startup.founder.username }}</p>
+    <p><strong>Niche:</strong> {{ startup.niche }}</p>
+    <p><strong>Stage:</strong> {{ startup.stage }}</p>
+    <p><strong>Valuation:</strong> ₹{{ startup.valuation }}</p>
+    <h3>Vision</h3>
+    <p>{{ startup.vision }}</p>
+    
+    {% if startup.pitch_deck %}
+        <a href="{{ startup.pitch_deck.url }}" target="_blank" style="background:orange; color:black; padding:10px; text-decoration:none; border-radius:5px;">Download Pitch Deck</a>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,37 +1,77 @@
 {% extends "base.html" %}
-
 {% block content %}
+<style>
+    .hero {
+        text-align: center;
+        padding: 100px 20px;
+    }
+    .hero h1 {
+        font-size: 70px;
+        margin-bottom: 10px;
+        letter-spacing: -2px;
+    }
+    .hero p { font-size: 22px; color: #94a3b8; max-width: 700px; margin: 0 auto 40px; }
+
+    .card-grid {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        padding: 50px;
+        perspective: 1000px; /* For 3D depth */
+    }
+
+    .glass-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        padding: 40px;
+        width: 320px;
+        border-radius: 24px;
+        transition: 0.4s ease;
+        text-align: left;
+    }
+
+    /* Floating Animation */
+    .glass-card:hover {
+        transform: translateY(-20px) rotateX(5deg) rotateY(5deg);
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--primary);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+    }
+
+    .card-icon { font-size: 40px; margin-bottom: 20px; display: block; }
+    .glass-card h3 { font-size: 24px; margin-bottom: 10px; }
+    .glass-card p { color: #94a3b8; line-height: 1.6; }
+</style>
 
 <div class="hero">
-    <h1>Connecting Investors, Startups & Manufacturers</h1>
-    <p>The ultimate platform to fund, build and scale businesses.</p>
-    <a href="#" class="btn">Get Started</a>
+    <h1>Scale Your <span style="color: var(--primary)">Vision</span></h1>
+    <p>The premium ecosystem connecting elite investors with India's most disruptive startups.</p>
 </div>
 
-<div class="section">
-    <h2>Who Are You?</h2>
+<div class="card-grid">
+    <div class="glass-card">
+        <span class="card-icon">💎</span>
+        <h3>Investors</h3>
+        <p>Access pre-vetted unicorns and growth-stage ventures with real-time analytics.</p>
+        <br>
+        <a href="{% url 'view_startups' %}" style="color: var(--primary); text-decoration: none; font-weight: bold;">Explore Pool →</a>
+    </div>
 
-    <div class="cards">
+    <div class="glass-card">
+        <span class="card-icon">🚀</span>
+        <h3>Startups</h3>
+        <p>Raise capital from high-net-worth individuals and venture capital firms globally.</p>
+        <br>
+        <a href="#" style="color: var(--primary); text-decoration: none; font-weight: bold;">List Startup →</a>
+    </div>
 
-        <div class="card">
-            <h3>Investor</h3>
-            <p>Discover promising startups and invest smartly.</p>
-            <a href="#" class="btn">Explore Startups</a>
-        </div>
-
-        <div class="card">
-            <h3>Startup</h3>
-            <p>Raise funding and connect with manufacturers.</p>
-            <a href="#" class="btn">List Your Startup</a>
-        </div>
-
-        <div class="card">
-            <h3>Manufacturer</h3>
-            <p>Find innovative startups and grow your business.</p>
-            <a href="#" class="btn">Join as Manufacturer</a>
-        </div>
-
+    <div class="glass-card">
+        <span class="card-icon">🛠️</span>
+        <h3>Manufacturers</h3>
+        <p>Partner with innovative product startups to scale production and R&D.</p>
+        <br>
+        <a href="#" style="color: var(--primary); text-decoration: none; font-weight: bold;">Join Network →</a>
     </div>
 </div>
-
 {% endblock %}
