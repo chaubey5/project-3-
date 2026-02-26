@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="padding:40px; font-family: sans-serif;">
+    <h2>Bulk Manage Startups</h2>
+    
+    <form method="POST" action="{% url 'bulk_update_startups' %}">
+        {% csrf_token %}
+        
+        <div style="margin-bottom: 20px; display: flex; gap: 10px;">
+            <button type="submit" name="action" value="approve" style="background:#28a745; color:white; padding:10px 20px; border:none; border-radius:5px; cursor:pointer;">Approve Selected</button>
+            <button type="submit" name="action" value="delete" onclick="return confirm('Delete karun?')" style="background:#dc3545; color:white; padding:10px 20px; border:none; border-radius:5px; cursor:pointer;">Delete Selected</button>
+        </div>
+
+        <table style="width:100%; border-collapse: collapse; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+            <thead style="background: #333; color: white; text-align: left;">
+                <tr>
+                    <th style="padding: 15px;"><input type="checkbox" id="selectAll"></th>
+                    <th style="padding: 15px;">Name</th>
+                    <th style="padding: 15px;">Stage</th>
+                    <th style="padding: 15px;">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for startup in startups %}
+                <tr style="border-bottom: 1px solid #eee;">
+                    <td style="padding: 15px;"><input type="checkbox" name="startup_ids" value="{{ startup.id }}" class="st-cb"></td>
+                    <td style="padding: 15px;">{{ startup.name }}</td>
+                    <td style="padding: 15px;">{{ startup.stage }}</td>
+                    <td style="padding: 15px;">
+                        {% if startup.approved %}<b style="color:green;">Approved</b>{% else %}<b style="color:orange;">Pending</b>{% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </form>
+</div>
+
+<script>
+    document.getElementById('selectAll').onclick = function() {
+        var cbs = document.getElementsByClassName('st-cb');
+        for (var cb of cbs) { cb.checked = this.checked; }
+    }
+</script>
+{% endblock %}

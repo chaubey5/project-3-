@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; color: white;">
+    <div style="background: rgba(255,255,255,0.05); padding: 50px; border-radius: 30px; border: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(20px);">
+        <h1 style="font-size: 50px;">🚀 Welcome to the Inner Circle</h1>
+        <p style="color: #94a3b8; font-size: 18px; margin-bottom: 30px;">Bhai, dashboard access karne ke liye pehle apni Investor Profile set karo.</p>
+        
+        <a href="/admin/investors/investorprofile/add/" class="btn-main" style="text-decoration: none; padding: 15px 40px; border-radius: 12px; font-weight: bold; background: var(--primary); color: white; box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);">
+            Complete Your Profile Now
+        </a>
+    </div>
+</div>
+{% endblock %}
