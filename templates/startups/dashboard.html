@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Startup Dashboard</h2>
+
+<a href="{% url 'startup_profile' %}">Create / Edit Profile</a>
+<hr>
+
+{% if startup %}
+    <h3>{{ startup.name }}</h3>
+    <p>Stage: {{ startup.stage }}</p>
+    <p>Valuation: ₹{{ startup.valuation }}</p>
+    <p>Approved: {{ startup.approved }}</p>
+
+    <hr>
+
+    <h4>Your Products</h4>
+    {% if products %}
+        <ul>
+            {% for product in products %}
+                <li>{{ product.name }} - ₹{{ product.price }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No products added yet.</p>
+    {% endif %}
+
+    <hr>
+
+    <h4>Investment Applications</h4>
+    {% if applications %}
+        <ul>
+            {% for app in applications %}
+                <li>
+                    Investor: {{ app.investor.user.username }} |
+                    Status: {{ app.status }} |
+                    Amount: ₹{{ app.amount_requested }}
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No applications sent yet.</p>
+    {% endif %}
+
+{% else %}
+    <p>You have not created your startup profile yet.</p>
+{% endif %}
+
+{% endblock %}
